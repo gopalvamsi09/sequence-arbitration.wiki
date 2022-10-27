@@ -4,6 +4,10 @@ When multiple sequences trying to access a same driver at the same time, the seq
 
 ![image](https://user-images.githubusercontent.com/113415528/198255475-39f72eac-229c-49bb-8c27-6c663719acf7.png)
 
+                                 Fig 1 : Arbitration in Sequencer
+
+In the above figure, these 4 concurrent sequences races to gain the grant so that their Transaction items could be sent to the DUT via Driver.
+
 
 
 There are 6 different arbitration modes. They are:
@@ -34,7 +38,17 @@ The get_arbitration function returns the current arbitration mode or algorithm s
 
 **syntax:**  
   
-`<sequencer_name>.get_arbitration();`  
+`<sequencer_name>.get_arbitration();` 
 
+**setting priority value :**  
+
+We are executing sequences using start() method. The start method has the this_priority parameter, by default this_priority parameter has the default value is 100. So this value can be changed when the start() method was called.
+
+**syntax:**  
+
+`<sequence_name>.start(<sequencer>,.this_priority=<priority value>)`
+
+
+## SEQ_ARB_FIFO : 
 
  
