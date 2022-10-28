@@ -385,11 +385,14 @@ If none of the above modes does not satisfy your needs you can create your own a
 
 This method inputs a Sequences queue as an argument. The user implemented algorithm needs to return an integer to select one of the Sequence from the Sequence queue.  
 
-By default the function has the fooling code:
+By default the function has the following code:
 
 ```
 virtual function integer user_priority_arbitration(integer avail_sequences[$]);
     return avail_sequences[0];
+endfunction
+```  
+
 **snippet :**  
 
 ```
