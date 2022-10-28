@@ -145,4 +145,41 @@ The sequences are executed in random manner but not consider the priority values
     ...
     ...
     endclass
- ```
+ ```  
+
+**output :**
+
+![image](https://user-images.githubusercontent.com/113415528/198511118-63e8c54d-6e35-4ed6-83ae-4673451103df.png)
+
+Here the sequences are executed randomly based upon the simulator generated random sequences.  
+
+**with priority :**  
+
+```
+   class test extends uvm_test;
+    ...
+    ...
+   sequence1 s[4];
+    ...
+    ...
+    e.a.seq.set_arbitration(SEQ_ARB_RANDOM);
+    fork
+
+      s[0].start(e.a.seq,.this_priority(200));
+      s[1].start(e.a.seq,.this_priority(100));
+      s[2].start(e.a.seq,.this_priority(500));
+      s[3].start(e.a.seq,.this_priority(100));
+
+    join
+    ...
+    ...
+    endclass
+```  
+
+In this example the priorities to the sequences are given.  
+
+**output :**  
+
+![image](https://user-images.githubusercontent.com/113415528/198511937-26141d15-5d04-4a38-9bdd-dd1e0ae59fbb.png)
+
+
