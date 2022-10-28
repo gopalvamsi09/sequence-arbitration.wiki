@@ -24,7 +24,7 @@ There are 6 different arbitration modes. They are:
 
 **Note:** Different simulators and versions have different arbitration names like as **UVM_SEQ_ARB_FIFO** or **SEQ_ARB_FIFO**.
 
-**set_arbitration method :** 
+**set_arbitration method** 
 
 To set a particular arbitration mechanism, the set_arbitration function is used and it is defined in the uvm_sequencer_base class.  
 
@@ -49,7 +49,7 @@ We are executing sequences using start() method. The start method has the this_p
 `<sequence_name>.start(<sequencer>,.this_priority=<priority value>)`
 
 
-## SEQ_ARB_FIFO :  
+## SEQ_ARB_FIFO  
 
 This is the default arbitration method where the sequences are started in parallel and execute them in the FIFO order without the consider of the priority values.
   
@@ -120,7 +120,7 @@ In this example the priorities are given. The sequence s[1] has the highest prio
 
 The output shows that the sequences are executed in the first in first out order but not based upon the priority values.  
 
-## SEQ_ARB_RANDOM :  
+## SEQ_ARB_RANDOM   
 
 The sequences are executed in random manner but not consider the priority values.  
 
@@ -184,7 +184,7 @@ In this example the priorities to the sequences are given.
 
 Here the the sequences executed randomly but not depend on the priority values so sequence s[3] has ended first even though it has least priority value, then s[2], s[1] and s[0].  
 
-## SEQ_ARB_WEIGHTED :  
+## SEQ_ARB_WEIGHTED   
 
 In this arbitration mode the sequences are executed based on the weight of the sequence. Here the priority values are considered as the weighted value. So the more priority value the more chance to execute that sequence. If two or more sequences has the same weighted value or priority value, the simulator executes sequences in random manner.  
 
@@ -247,7 +247,7 @@ Here the priority values acts like as the weighted value.
 
 As you can see in the output the sequence s[2] is executed and ended first because it has the high weighted value, then s[2], s[1] and last s[0].  
 
-## SEQ_ARB_STRICT_FIFO :  
+## SEQ_ARB_STRICT_FIFO   
 
 In this strict FIFO arbitration mode the sequencer executes the sequences based on the priority value. The high priority value sequence has first occurred. If two or more sequences has the same priority value then sequencer executes them in the FIFO order.  
 
@@ -310,7 +310,7 @@ In this output the sequences are executed in the FIFO order. The first one first
 
 Here in this output sequence s[2] was executed first because it has high priority value(400), next s[0] whose priority value value is 300 then s[1] and s[3], both has same priority value so they executed in FIFO order so s[1] is executed first than s[3] because it comes first.  
 
-## SEQ_ARB_STRICT_RANDOM :  
+## SEQ_ARB_STRICT_RANDOM   
 
 The SEQ_ARB_STRICT_RANDOM arbitration mode, the sequencer executes the sequences based on the priority value. If two or more sequences has the same priority value then sequencer schedules them in the random order.  
 
@@ -342,7 +342,38 @@ Here in this code the priority values will not given so the sequencer schedules 
 
 ![image](https://user-images.githubusercontent.com/113415528/198523263-a0b57693-b45d-4acb-90f3-938c24dcfb22.png)  
 
-The output 
+The output shows that the sequences are executed and completed in random manner based upon the simulator.  
+
+**with priority :**  
+
+``` 
+    class test extends uvm_test;
+    ...
+    ...
+    sequence1 s[5];
+    ...
+    ...
+    e.a.seq.set_arbitration(SEQ_ARB_STRICT_RANDOM);
+    fork
+
+      s[0].start(e.a.seq,.this_priority(100));
+      s[1].start(e.a.seq,.this_priority(200));
+      s[2].start(e.a.seq,.this_priority(400));
+      s[3].start(e.a.seq,.this_priority(100));
+      s[4].start(e.a.seq,.this_priority(300));
+
+    join
+    ...
+    ...
+    endclass
+```  
+
+**output :**
+
+![image](https://user-images.githubusercontent.com/113415528/198524978-827ae1de-c0be-4b27-886e-c1144480fd3d.png)  
+
+
+Here the sequences are executed based upon the priority value
 
 
 
