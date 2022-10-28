@@ -19,8 +19,8 @@ There are 6 different arbitration modes. They are:
 | SEQ_ARB_RANDOM          | It grants requests in random. Priorities will not considered.|
 | SEQ_ARB_WEIGHTED        | It grants requests based on the priority values.|
 | SEQ_ARB_STRICT_FIFO     | Sequences with high priority value will be granted in FIFO order.|
-| SEQ-ARB_STRICT_RANDOM   | Sequences with high priority value will be granted randomly.|
-| SEQ_ARB_USER            | Grants are done based on the user defined algorithm.|
+| SEQ_ARB_STRICT_RANDOM   | Sequences with high priority value will be granted randomly.|
+| SEQ_ARB_USER            | Grants are done based on the user defined algorithm.|  
 
 **Note:** Different simulators and versions have different arbitration names like as **UVM_SEQ_ARB_FIFO** or **SEQ_ARB_FIFO**.
 
@@ -312,7 +312,38 @@ Here in this output sequence s[2] was executed first because it has high priorit
 
 ## SEQ_ARB_STRICT_RANDOM :  
 
- 
+The SEQ_ARB_STRICT_RANDOM arbitration mode, the sequencer executes the sequences based on the priority value. If two or more sequences has the same priority value then sequencer schedules them in the random order.  
+
+**without priority :**  
+
+``` 
+    class test extends uvm_test;
+    ...
+    ...
+   sequence1 s[5];
+    ...
+    ...
+    e.a.seq.set_arbitration(SEQ_ARB_STRICT_RANDOM);
+    fork
+
+      s[0].start(e.a.seq);
+      s[1].start(e.a.seq);
+      s[2].start(e.a.seq);
+      s[3].start(e.a.seq);
+      s[4].start(e.a.seq);
+
+    join
+    ...
+    ...
+    endclass 
+```  
+
+Here in this code the priority values will not given so the sequencer schedules the sequences in random manner like as the SEQ_ARB_RANDOM mode. 
+
+![image](https://user-images.githubusercontent.com/113415528/198523263-a0b57693-b45d-4acb-90f3-938c24dcfb22.png)  
+
+The output 
+
 
 
 
