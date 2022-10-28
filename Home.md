@@ -213,6 +213,106 @@ In this arbitration mode the sequences are executed based on the weight of the s
 
 **output :**  
 
+![image](https://user-images.githubusercontent.com/113415528/198516780-2da061dc-9a14-46fb-825b-26299b518934.png)
+
+The output above sequencer executes the sequences in the random manner because all the sequences has the same default priority value or weighted value.  
+
+**with priority :**  
+```
+   class test extends uvm_test;
+    ...
+    ...
+   sequence1 s[4];
+    ...
+    ...
+    e.a.seq.set_arbitration(SEQ_ARB_RANDOM);
+    fork
+
+      s[0].start(e.a.seq,.this_priority(300));
+      s[1].start(e.a.seq,.this_priority(100));
+      s[2].start(e.a.seq,.this_priority(400));
+      s[3].start(e.a.seq,.this_priority(100));
+
+    join
+    ...
+    ...
+    endclass
+```  
+
+Here the priority values acts like as the weighted value.  
+
+**output :**  
+
+![image](https://user-images.githubusercontent.com/113415528/198517782-4d39468a-67cb-4a24-8f5c-2c337e639c3d.png)
+
+As you can see in the output the sequence s[2] is executed and ended first because it has the high weighted value, then s[2], s[1] and last s[0].  
+
+## SEQ_ARB_STRICT_FIFO :  
+
+In this strict FIFO arbitration mode the sequencer executes the sequences based on the priority value. The high priority value sequence has first occurred. If two or more sequences has the same priority value then sequencer executes them in the FIFO order.  
+
+**without priority :**  
+```
+    class test extends uvm_test;
+    ...
+    ...
+   sequence1 s[4];
+    ...
+    ...
+    e.a.seq.set_arbitration(SEQ_ARB_STRICT_FIFO);
+    fork
+
+      s[0].start(e.a.seq);
+      s[1].start(e.a.seq);
+      s[2].start(e.a.seq);
+      s[3].start(e.a.seq);
+
+    join
+    ...
+    ...
+    endclass
+```  
+
+Here priority values are not given so all the sequences has the same priority values so all the sequences are executed by the sequencer in FIFO order like as the arbitration mode "SEQ_ARB_FIFO".  
+
+**output :**  
+
+![image](https://user-images.githubusercontent.com/113415528/198520351-28d90b52-a2e6-487a-8129-4ee103c5ccd7.png)
+
+In this output the sequences are executed in the FIFO order. The first one first executed then next and soon.  
+
+**with priority :**  
+
+```
+    class test extends uvm_test;
+    ...
+    ...
+   sequence1 s[4];
+    ...
+    ...
+    e.a.seq.set_arbitration(SEQ_ARB_STRICT_FIFO);
+    fork
+
+      s[0].start(e.a.seq,.this_priority(300));
+      s[1].start(e.a.seq,.this_priority(100));
+      s[2].start(e.a.seq,.this_priority(400));
+      s[3].start(e.a.seq,.this_priority(100));
+
+    join
+    ...
+    ...
+    endclass  
+```  
+
+**output :**  
+
+![image](https://user-images.githubusercontent.com/113415528/198521110-660bd7ce-3b3f-4952-9f8e-435dc6e014a5.png)
+
+Here in this output sequence s[2] was executed first because it has high priority value(400), next s[0] whose priority value value is 300 then s[1] and s[3], both has same priority value so they executed in FIFO order so s[1] is executed first than s[3] because it comes first.  
+
+## SEQ_ARB_STRICT_RANDOM :  
+
+ 
 
 
 
