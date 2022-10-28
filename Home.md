@@ -49,6 +49,75 @@ We are executing sequences using start() method. The start method has the this_p
 `<sequence_name>.start(<sequencer>,.this_priority=<priority value>)`
 
 
-## SEQ_ARB_FIFO : 
+## SEQ_ARB_FIFO :  
+
+This is the default arbitration method where the sequences are started in parallel and execute them in the FIFO order without the consider of the priority values.
+  
+Let understand this by an examples with priority and without priority values.
+
+**without priority :**  
+
+```
+   class test extends uvm_test;
+    ...
+    ...
+   sequence1 s[4];
+    ...
+    ...
+    e.a.seq.set_arbitration(SEQ_ARB_FIFO);
+    fork
+
+      s[0].start(e.a.seq);
+      s[1].start(e.a.seq);
+      s[2].start(e.a.seq);
+      s[3].start(e.a.seq);
+
+    join
+    ...
+    ...
+    endclass
+```  
+
+Here in this example the 4 sequences are created and starts in parallel and not giving any priority, so by default it has the priority value has 100.
+
+**output :**  
+
+
+![image](https://user-images.githubusercontent.com/113415528/198506674-a352e321-dacd-4a40-a708-227c8012b84e.png)
+
+
+Here all the 4 sequences are started in parallel inside a fork join block and the sequences has ended in the order that the sequence s[0] has ended first as it is comes in first then s[1], s[2] and last s[3] because it undergoes in the FIFO order.  
+
+**with priority :**  
+
+```
+   class test extends uvm_test;
+    ...
+    ...
+   sequence1 s[4];
+    ...
+    ...
+    e.a.seq.set_arbitration(SEQ_ARB_FIFO);
+    fork
+
+      s[0].start(e.a.seq,.this_priority(200));
+      s[1].start(e.a.seq,.this_priority(400));
+      s[2].start(e.a.seq,.this_priority(300));
+      s[3].start(e.a.seq,.this_priority(100));
+
+
+    join
+    ...
+    ...
+    endclass
+```  
+
+In this example the priorities are given. The sequence s[1] has the highest priority then s[2], s[0] and s[3].
+
+**output :**  
+
+![image](https://user-images.githubusercontent.com/113415528/198509021-12c7cb3e-cb16-4ad1-9f01-66d87b159c68.png)
+
+The output 
 
  
