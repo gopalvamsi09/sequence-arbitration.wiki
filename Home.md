@@ -376,5 +376,57 @@ The output shows that the sequences are executed and completed in random manner 
 
 Here the sequences are executed based upon the priority value. s[5] has high priority value so it executes first then s[0] has priority value 300 so it executes next. Remaining sequences has same priority values so they are executed in randomly.  
 
-## SEQ-ARB_USER  
+## SEQ_ARB_USER  
+
+If none of the above modes does not satisfy your needs you can create your own arbitration scheme by extracting the uvm_sequencer class and defines it user_priority_arbitration function.  
+
+**syntax :**  
+`virtual function integer user_priority_arbitration(integer avail_sequences[$])`  
+
+This method inputs a Sequences queue as an argument. The user implemented algorithm needs to return an integer to select one of the Sequence from the Sequence queue.  
+
+By default the function has the fooling code:
+
+```
+virtual function integer user_priority_arbitration(integer avail_sequences[$]);
+    return avail_sequences[0];
+**snippet :**  
+
+```
+class sequencer extends uvm_sequencer#(transaction);
+ ...
+ ...
+ virtual function integer user_priority_arbitration(integer avail_sequences[$]);
+    int end_index;
+    end_index=avail_sequences.size()-1;
+    return(avail_sequences[end_index]);
+  endfunction
+
+endclass
+
+    class test extends uvm_test;
+    ...
+    ...
+   sequence1 s[5];
+    ...
+    ...
+    e.a.seq.set_arbitration(SEQ_ARB_USER);
+    fork
+
+      s[0].start(e.a.seq);
+      s[1].start(e.a.seq);
+      s[2].start(e.a.seq);
+      s[3].start(e.a.seq);
+      s[4].start(e.a.seq);
+
+    join
+    ...
+    ...
+    endclass
+```  
+
+In the above example of user defined user_priority_arbitration() method, Sequence priority order is reversed by overriding the function.
+
+
+
 
