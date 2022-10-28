@@ -90,6 +90,10 @@ Here in this example the 4 sequences are created and starts in parallel and not 
 
 Here all the 4 sequences are started in parallel inside a fork join block and the sequences has ended in the order that the sequence s[0] has ended first as it is comes in first then s[1], s[2] and last s[3] because it undergoes in the FIFO order.  
 
+**Git Lab code link :**  
+
+**Git Lab output link :**    
+
 **with priority :**  
 
 ```
@@ -123,6 +127,10 @@ In this example the priorities are given. The sequence s[1] has the highest prio
                              Fig 3 : output of SEQ_ARB_FIFO with priority.
 
 The output shows that the sequences are executed in the first in first out order but not based upon the priority values.  
+
+**Git Lab code link :**  
+
+**Git Lab output link :**    
 
 ## SEQ_ARB_RANDOM   
 
@@ -159,6 +167,11 @@ The sequences are executed in random manner but not consider the priority values
 
 Here the sequences are executed randomly based upon the simulator generated random sequences.  
 
+**Git Lab code link :**  
+
+**Git Lab output link :**  
+
+
 **with priority :**  
 
 ```
@@ -191,6 +204,10 @@ In this example the priorities to the sequences are given.
                                  Fig 4 : output of SEQ_ARB_RANDOM with priority.
 
 Here the the sequences executed randomly but not depend on the priority values so sequence s[3] has ended first even though it has least priority value, then s[2], s[1] and s[0].  
+
+**Git Lab code link :**  
+
+**Git Lab output link :**  
 
 ## SEQ_ARB_WEIGHTED   
 
@@ -227,6 +244,10 @@ In this arbitration mode the sequences are executed based on the weight of the s
 
 The output above sequencer executes the sequences in the random manner because all the sequences has the same default priority value or weighted value.  
 
+**Git Lab code link :**  
+
+**Git Lab output link :**  
+
 **with priority :**  
 ```
    class test extends uvm_test;
@@ -258,6 +279,10 @@ Here the priority values acts like as the weighted value.
                                    Fig 6 : output of SEQ_ARB_WEIGHTED with priority.
 
 As you can see in the output the sequence s[2] is executed and ended first because it has the high weighted value, then s[2], s[1] and last s[0].  
+
+**Git Lab code link :**  
+
+**Git Lab output link :**  
 
 ## SEQ_ARB_STRICT_FIFO   
 
@@ -295,6 +320,10 @@ Here priority values are not given so all the sequences has the same priority va
 
 In this output the sequences are executed in the FIFO order. The first one first executed then next and soon.  
 
+**Git Lab code link :**  
+
+**Git Lab output link :**  
+
 **with priority :**  
 
 ```
@@ -325,6 +354,10 @@ In this output the sequences are executed in the FIFO order. The first one first
                                Fig 8 : output of SEQ_ARB_STRICT_FIFO with priority.
 
 Here in this output sequence s[2] was executed first because it has high priority value(400), next s[0] whose priority value value is 300 then s[1] and s[3], both has same priority value so they executed in FIFO order so s[1] is executed first than s[3] because it comes first.  
+
+**Git Lab code link :**  
+
+**Git Lab output link :**  
 
 ## SEQ_ARB_STRICT_RANDOM   
 
@@ -362,6 +395,10 @@ Here in this code the priority values will not given so the sequencer schedules 
 
 The output shows that the sequences are executed and completed in random manner based upon the simulator.  
 
+**Git Lab code link :**  
+
+**Git Lab output link :**  
+
 **with priority :**  
 
 ``` 
@@ -395,6 +432,10 @@ The output shows that the sequences are executed and completed in random manner 
 
 
 Here the sequences are executed based upon the priority value. s[5] has high priority value so it executes first then s[0] has priority value 300 so it executes next. Remaining sequences has same priority values so they are executed in randomly.  
+
+**Git Lab code link :**  
+
+**Git Lab output link :**  
 
 ## SEQ_ARB_USER  
 
@@ -457,6 +498,10 @@ In the above example of user defined user_priority_arbitration() method, Sequenc
                                               Fig 11 : output of SEQ_ARB_USER .
 
 The output shows that the sequences are scheduled and executed by the sequencer in the reverse order from s[4] to s[0].  
+
+**Git Lab code link :**  
+
+**Git Lab output link :**  
 
 
 
