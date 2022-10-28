@@ -356,11 +356,12 @@ The output shows that the sequences are executed and completed in random manner 
     e.a.seq.set_arbitration(SEQ_ARB_STRICT_RANDOM);
     fork
 
-      s[0].start(e.a.seq,.this_priority(100));
+      s[0].start(e.a.seq,.this_priority(300));
       s[1].start(e.a.seq,.this_priority(200));
-      s[2].start(e.a.seq,.this_priority(400));
-      s[3].start(e.a.seq,.this_priority(100));
-      s[4].start(e.a.seq,.this_priority(300));
+      s[2].start(e.a.seq,.this_priority(200));
+      s[3].start(e.a.seq,.this_priority(200));
+      s[4].start(e.a.seq,.this_priority(200));
+      s[5].start(e.a.seq,.this_priority(500));
 
     join
     ...
@@ -370,11 +371,10 @@ The output shows that the sequences are executed and completed in random manner 
 
 **output :**
 
-![image](https://user-images.githubusercontent.com/113415528/198524978-827ae1de-c0be-4b27-886e-c1144480fd3d.png)  
+![image](https://user-images.githubusercontent.com/113415528/198527216-84d1262b-022b-4a81-aabd-2d680cbc8ea9.png)
 
 
-Here the sequences are executed based upon the priority value
+Here the sequences are executed based upon the priority value. s[5] has high priority value so it executes first then s[0] has priority value 300 so it executes next. Remaining sequences has same priority values so they are executed in randomly.  
 
-
-
+## SEQ-ARB_USER  
 
