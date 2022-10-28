@@ -83,7 +83,9 @@ Here in this example the 4 sequences are created and starts in parallel and not 
 **output :**  
 
 
-![image](https://user-images.githubusercontent.com/113415528/198506674-a352e321-dacd-4a40-a708-227c8012b84e.png)
+![image](https://user-images.githubusercontent.com/113415528/198506674-a352e321-dacd-4a40-a708-227c8012b84e.png)  
+
+                      Fig 2 : output of SEQ_ARB_FIFO without priority.
 
 
 Here all the 4 sequences are started in parallel inside a fork join block and the sequences has ended in the order that the sequence s[0] has ended first as it is comes in first then s[1], s[2] and last s[3] because it undergoes in the FIFO order.  
@@ -116,7 +118,9 @@ In this example the priorities are given. The sequence s[1] has the highest prio
 
 **output :**  
 
-![image](https://user-images.githubusercontent.com/113415528/198509021-12c7cb3e-cb16-4ad1-9f01-66d87b159c68.png)
+![image](https://user-images.githubusercontent.com/113415528/198509021-12c7cb3e-cb16-4ad1-9f01-66d87b159c68.png)  
+
+                             Fig 3 : output of SEQ_ARB_FIFO with priority.
 
 The output shows that the sequences are executed in the first in first out order but not based upon the priority values.  
 
@@ -149,7 +153,9 @@ The sequences are executed in random manner but not consider the priority values
 
 **output :**
 
-![image](https://user-images.githubusercontent.com/113415528/198511118-63e8c54d-6e35-4ed6-83ae-4673451103df.png)
+![image](https://user-images.githubusercontent.com/113415528/198511118-63e8c54d-6e35-4ed6-83ae-4673451103df.png)  
+
+                                 Fig 3 : output of SEQ_ARB_RANDOM without priority.
 
 Here the sequences are executed randomly based upon the simulator generated random sequences.  
 
@@ -182,6 +188,8 @@ In this example the priorities to the sequences are given.
 
 ![image](https://user-images.githubusercontent.com/113415528/198511937-26141d15-5d04-4a38-9bdd-dd1e0ae59fbb.png)  
 
+                                 Fig 4 : output of SEQ_ARB_RANDOM with priority.
+
 Here the the sequences executed randomly but not depend on the priority values so sequence s[3] has ended first even though it has least priority value, then s[2], s[1] and s[0].  
 
 ## SEQ_ARB_WEIGHTED   
@@ -213,7 +221,9 @@ In this arbitration mode the sequences are executed based on the weight of the s
 
 **output :**  
 
-![image](https://user-images.githubusercontent.com/113415528/198516780-2da061dc-9a14-46fb-825b-26299b518934.png)
+![image](https://user-images.githubusercontent.com/113415528/198516780-2da061dc-9a14-46fb-825b-26299b518934.png)  
+
+                                             Fig 5 : output of SEQ_ARB_WEIGHTED without priority.
 
 The output above sequencer executes the sequences in the random manner because all the sequences has the same default priority value or weighted value.  
 
@@ -243,7 +253,9 @@ Here the priority values acts like as the weighted value.
 
 **output :**  
 
-![image](https://user-images.githubusercontent.com/113415528/198517782-4d39468a-67cb-4a24-8f5c-2c337e639c3d.png)
+![image](https://user-images.githubusercontent.com/113415528/198517782-4d39468a-67cb-4a24-8f5c-2c337e639c3d.png)  
+
+                                   Fig 6 : output of SEQ_ARB_WEIGHTED with priority.
 
 As you can see in the output the sequence s[2] is executed and ended first because it has the high weighted value, then s[2], s[1] and last s[0].  
 
@@ -277,7 +289,9 @@ Here priority values are not given so all the sequences has the same priority va
 
 **output :**  
 
-![image](https://user-images.githubusercontent.com/113415528/198520351-28d90b52-a2e6-487a-8129-4ee103c5ccd7.png)
+![image](https://user-images.githubusercontent.com/113415528/198520351-28d90b52-a2e6-487a-8129-4ee103c5ccd7.png)  
+
+                                   Fig 7 : output of SEQ_ARB_STRICT_FIFO without priority.
 
 In this output the sequences are executed in the FIFO order. The first one first executed then next and soon.  
 
@@ -306,7 +320,9 @@ In this output the sequences are executed in the FIFO order. The first one first
 
 **output :**  
 
-![image](https://user-images.githubusercontent.com/113415528/198521110-660bd7ce-3b3f-4952-9f8e-435dc6e014a5.png)
+![image](https://user-images.githubusercontent.com/113415528/198521110-660bd7ce-3b3f-4952-9f8e-435dc6e014a5.png)  
+
+                               Fig 8 : output of SEQ_ARB_STRICT_FIFO with priority.
 
 Here in this output sequence s[2] was executed first because it has high priority value(400), next s[0] whose priority value value is 300 then s[1] and s[3], both has same priority value so they executed in FIFO order so s[1] is executed first than s[3] because it comes first.  
 
@@ -342,6 +358,8 @@ Here in this code the priority values will not given so the sequencer schedules 
 
 ![image](https://user-images.githubusercontent.com/113415528/198523263-a0b57693-b45d-4acb-90f3-938c24dcfb22.png)  
 
+                                                 Fig 9 : output of SEQ_ARB_STRICT_RANDOM without priority.
+
 The output shows that the sequences are executed and completed in random manner based upon the simulator.  
 
 **with priority :**  
@@ -371,7 +389,9 @@ The output shows that the sequences are executed and completed in random manner 
 
 **output :**
 
-![image](https://user-images.githubusercontent.com/113415528/198527216-84d1262b-022b-4a81-aabd-2d680cbc8ea9.png)
+![image](https://user-images.githubusercontent.com/113415528/198527216-84d1262b-022b-4a81-aabd-2d680cbc8ea9.png)  
+
+                                              Fig 10 : output of SEQ_ARB_STRICT_RANDOM with priority.
 
 
 Here the sequences are executed based upon the priority value. s[5] has high priority value so it executes first then s[0] has priority value 300 so it executes next. Remaining sequences has same priority values so they are executed in randomly.  
@@ -407,7 +427,7 @@ class sequencer extends uvm_sequencer#(transaction);
 
 endclass
 
-    class test extends uvm_test;
+ class test extends uvm_test;
     ...
     ...
    sequence1 s[5];
@@ -425,10 +445,20 @@ endclass
     join
     ...
     ...
-    endclass
+ endclass
 ```  
 
 In the above example of user defined user_priority_arbitration() method, Sequence priority order is reversed by overriding the function.
+
+**output :**
+
+![image](https://user-images.githubusercontent.com/113415528/198557458-31e48395-4f77-42a7-9c9c-279fc8e302fa.png)  
+
+                                              Fig 11 : output of SEQ_ARB_USER .
+
+The output shows that the sequences are scheduled and executed by the sequencer in the reverse order from s[4] to s[0].  
+
+
 
 
 
