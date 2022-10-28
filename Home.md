@@ -190,6 +190,29 @@ In this arbitration mode the sequences are executed based on the weight of the s
 
 **without priority :**  
 
+```
+   class test extends uvm_test;
+    ...
+    ...
+   sequence1 s[4];
+    ...
+    ...
+    e.a.seq.set_arbitration(SEQ_ARB_WEIGHTED);
+    fork
+
+      s[0].start(e.a.seq);
+      s[1].start(e.a.seq);
+      s[2].start(e.a.seq);
+      s[3].start(e.a.seq);
+
+    join
+    ...
+    ...
+    endclass
+```  
+
+**output :**  
+
 
 
 
