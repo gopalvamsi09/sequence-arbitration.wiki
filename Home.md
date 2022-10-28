@@ -15,12 +15,12 @@ There are 6 different arbitration modes. They are:
 
 |      Arbitration Name   |        Algorithm              |
 |       :---:             |       :---:                   |
-| SEQ_ARB_FIFO            | This is the default sequencer arbitration algorithm. It grants requests in FIFO order. Priorities will not considered.|
-| SEQ_ARB_RANDOM          | It grants requests in random. Priorities will not considered.|
-| SEQ_ARB_WEIGHTED        | It grants requests based on the priority values.|
-| SEQ_ARB_STRICT_FIFO     | Sequences with high priority value will be granted in FIFO order.|
-| SEQ_ARB_STRICT_RANDOM   | Sequences with high priority value will be granted randomly.|
-| SEQ_ARB_USER            | Grants are done based on the user defined algorithm.|  
+| [SEQ_ARB_FIFO](https://github.com/gopalvamsi09/sequence-arbitration/wiki#seq_arb_fifo)            | This is the default sequencer arbitration algorithm. It grants requests in FIFO order. Priorities will not considered.|
+| [SEQ_ARB_RANDOM](https://github.com/gopalvamsi09/sequence-arbitration/wiki#seq_arb_random)          | It grants requests in random. Priorities will not considered.|
+| [SEQ_ARB_WEIGHTED](https://github.com/gopalvamsi09/sequence-arbitration/wiki#seq_arb_weighted)        | It grants requests based on the priority values.|
+| [SEQ_ARB_STRICT_FIFO](https://github.com/gopalvamsi09/sequence-arbitration/wiki#seq_arb_strict_fifo)     | Sequences with high priority value will be granted in FIFO order.|
+| [SEQ_ARB_STRICT_RANDOM](https://github.com/gopalvamsi09/sequence-arbitration/wiki#seq_arb_strict_random)   | Sequences with high priority value will be granted randomly.|
+| [SEQ_ARB_USER](https://github.com/gopalvamsi09/sequence-arbitration/wiki#seq_arb_user)            | Grants are done based on the user defined algorithm.|  
 
 **Note:** Different simulators and versions have different arbitration names like as **UVM_SEQ_ARB_FIFO** or **SEQ_ARB_FIFO**.
 
