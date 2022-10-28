@@ -118,6 +118,31 @@ In this example the priorities are given. The sequence s[1] has the highest prio
 
 ![image](https://user-images.githubusercontent.com/113415528/198509021-12c7cb3e-cb16-4ad1-9f01-66d87b159c68.png)
 
-The output 
+The output shows that the sequences are executed in the first in first out order but not based upon the priority values.  
 
- 
+## SEQ_ARB_RANDOM :  
+
+The sequences are executed in random manner but not consider the priority values.  
+
+**without priority :**  
+
+```
+   class test extends uvm_test;
+    ...
+    ...
+   sequence1 s[4];
+    ...
+    ...
+    e.a.seq.set_arbitration(SEQ_ARB_RANDOM);
+    fork
+
+      s[0].start(e.a.seq);
+      s[1].start(e.a.seq);
+      s[2].start(e.a.seq);
+      s[3].start(e.a.seq);
+
+    join
+    ...
+    ...
+    endclass
+ ```
